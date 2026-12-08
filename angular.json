@@ -35,7 +35,7 @@
               "base": "dist/sinequa-mint",
               "browser": ""
             },
-            "allowedCommonJsDependencies": ["prismjs", "@messageformat/core", "lodash", "is-buffer", "extend", "@flowjs/flow.js", "@statelyai/inspect"],
+            "allowedCommonJsDependencies": ["@messageformat/core", "lodash", "is-buffer", "extend", "@statelyai/inspect"],
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": ["src/polyfills.js"],
@@ -50,12 +50,7 @@
                 "output": "preview/"
               }
             ],
-            "styles": [
-              "src/styles.css",
-              "src/highlights.css",
-              { "input": "src/assets/preview.css", "inject": false },
-              { "input": "node_modules/prismjs/themes/prism-okaidia.css", "bundleName": "highlight" }
-            ],
+            "styles": ["src/styles.css", { "input": "src/assets/preview.css", "inject": false }],
             "scripts": []
           },
           "configurations": {
@@ -80,17 +75,6 @@
                 }
               ]
             },
-            "assistant": {
-              "optimization": false,
-              "extractLicenses": false,
-              "sourceMap": true,
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.assistant.ts"
-                }
-              ]
-            },
             "insight": {
               "optimization": false,
               "extractLicenses": false,
@@ -106,6 +90,66 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "backend": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.backend.ts"
+                }
+              ]
+            },
+            "spfx": {
+              "tsConfig": "tsconfig.spfx.json",
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/main.ts",
+                  "with": "src/main.spfx.ts"
+                },
+                {
+                  "replace": "src/core/http/http-interceptors.ts",
+                  "with": "src/core/spfx/http-interceptors.spfx.ts"
+                }
+              ]
+            },
+            "spfx-production": {
+              "tsConfig": "tsconfig.spfx.json",
+              "optimization": true,
+              "extractLicenses": true,
+              "sourceMap": false,
+              "outputHashing": "none",
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "3mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kb",
+                  "maximumError": "4kb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "src/main.ts",
+                  "with": "src/main.spfx.ts"
+                },
+                {
+                  "replace": "src/core/http/http-interceptors.ts",
+                  "with": "src/core/spfx/http-interceptors.spfx.ts"
+                },
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.spfx.production.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -116,11 +160,6 @@
             "production": {
               "buildTarget": "sinequa-mint:build:production"
             },
-            "assistant": {
-              "buildTarget": "sinequa-mint:build:assistant",
-              "ssl": true,
-              "proxyConfig": "proxy.conf.assistant.json"
-            },
             "insight": {
               "buildTarget": "sinequa-mint:build:insight",
               "ssl": true,
@@ -130,6 +169,16 @@
               "buildTarget": "sinequa-mint:build:development",
               "ssl": true,
               "proxyConfig": "proxy.conf.json"
+            },
+            "backend": {
+              "buildTarget": "sinequa-mint:build:backend",
+              "ssl": true,
+              "proxyConfig": "proxy.conf.backend.json"
+            },
+            "spfx": {
+              "buildTarget": "sinequa-mint:build:spfx",
+              "ssl": true,
+              "proxyConfig": "proxy.conf.spfx.json"
             }
           },
           "defaultConfiguration": "development"
